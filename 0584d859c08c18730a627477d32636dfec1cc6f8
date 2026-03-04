@@ -1,0 +1,39 @@
+auth/Dockerfile
+  49a429658de55ddb 1-4
+config/templates/customer.tmpl
+  49a429658de55ddb 1-24
+config/templates/playback-bff.tmpl
+  49a429658de55ddb 1-43
+config/krakend.tmpl
+  49a429658de55ddb 1-12
+config/settings/hosts.json
+  49a429658de55ddb 1-6
+docker-compose.yaml
+  49a429658de55ddb 28-36,42-50,57
+config/templates/users.tmpl
+  49a429658de55ddb 1-38
+auth/server.js
+  49a429658de55ddb 1-47
+.vscode/settings.json
+  49a429658de55ddb 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "0584d859c08c18730a627477d32636dfec1cc6f8",
+  "prompts": {
+    "49a429658de55ddb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "35036456-7e9e-4fde-a38c-141dddf03a9a",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "ahmedrowaihi <ahmedrowaihi1@gmail.com>",
+      "messages": [],
+      "total_additions": 297,
+      "total_deletions": 21,
+      "accepted_lines": 277,
+      "overriden_lines": 0
+    }
+  }
+}
