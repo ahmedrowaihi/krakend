@@ -1,0 +1,27 @@
+docker-compose.yaml
+  49a429658de55ddb 6,8,14,16,22,24,42
+.vscode/settings.json
+  49a429658de55ddb 7
+README.md
+  49a429658de55ddb 1-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "44cb6c914ff4a431507e56efb9870244336f7d5e",
+  "prompts": {
+    "49a429658de55ddb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "35036456-7e9e-4fde-a38c-141dddf03a9a",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "ahmedrowaihi <ahmedrowaihi1@gmail.com>",
+      "messages": [],
+      "total_additions": 356,
+      "total_deletions": 31,
+      "accepted_lines": 158,
+      "overriden_lines": 0
+    }
+  }
+}
