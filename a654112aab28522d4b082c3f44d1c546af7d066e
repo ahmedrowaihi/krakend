@@ -1,0 +1,25 @@
+krakend.json
+  49a429658de55ddb 65,82-92
+docker-compose.yaml
+  49a429658de55ddb 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "a654112aab28522d4b082c3f44d1c546af7d066e",
+  "prompts": {
+    "49a429658de55ddb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "35036456-7e9e-4fde-a38c-141dddf03a9a",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "ahmedrowaihi <ahmedrowaihi1@gmail.com>",
+      "messages": [],
+      "total_additions": 43,
+      "total_deletions": 33,
+      "accepted_lines": 13,
+      "overriden_lines": 0
+    }
+  }
+}
