@@ -1,0 +1,85 @@
+{
+  "$schema": "https://www.krakend.io/schema/v3.json",
+  "version": 3,
+  "name": "API Gateway Playground",
+  "timeout": "3000ms",
+  "output_encoding": "json",
+  "endpoints": [
+    {
+      "$comment": "--- Users service (no-op pass-through) ---",
+      "endpoint": "/users/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/users/{id}",
+          "encoding": "no-op",
+          "method": "GET",
+          "host": ["http://users-service:4010"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/users/{id}/profile",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/users/{id}/profile",
+          "encoding": "no-op",
+          "method": "GET",
+          "host": ["http://users-service:4010"]
+        }
+      ]
+    },
+
+    {
+      "$comment": "--- Customer service (no-op pass-through) ---",
+      "endpoint": "/customers/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/customers/{id}",
+          "encoding": "no-op",
+          "method": "GET",
+          "host": ["http://customer-service:4010"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/customers/{id}/subscription",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/customers/{id}/subscription",
+          "encoding": "no-op",
+          "method": "GET",
+          "host": ["http://customer-service:4010"]
+        }
+      ]
+    },
+
+    {
+      "$comment": "--- Playback BFF: aggregates history + recommendations into one response ---",
+      "endpoint": "/my-playback",
+      "method": "GET",
+      "input_query_strings": ["user_id"],
+      "backend": [
+        {
+          "url_pattern": "/playback/history",
+          "host": ["http://playback-service:4010"],
+          "group": "history",
+          "allow": ["items", "total"]
+        },
+        {
+          "url_pattern": "/playback/recommendations",
+          "host": ["http://playback-service:4010"],
+          "group": "recommendations",
+          "allow": ["items"]
+        }
+      ]
+    }
+  ]
+}

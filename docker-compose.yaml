@@ -1,0 +1,45 @@
+services:
+  # --- Mock backend services (Prism serves examples from each OpenAPI spec) ---
+
+  users-service:
+    image: stoplight/prism:4
+    command: mock -h 0.0.0.0 /specs/users-openapi.yaml
+    volumes:
+      - ./specs/users-openapi.yaml:/specs/users-openapi.yaml:ro
+    networks:
+      - gateway-net
+
+  customer-service:
+    image: stoplight/prism:4
+    command: mock -h 0.0.0.0 /specs/customer-openapi.yaml
+    volumes:
+      - ./specs/customer-openapi.yaml:/specs/customer-openapi.yaml:ro
+    networks:
+      - gateway-net
+
+  playback-service:
+    image: stoplight/prism:4
+    command: mock -h 0.0.0.0 /specs/playback-openapi.yaml
+    volumes:
+      - ./specs/playback-openapi.yaml:/specs/playback-openapi.yaml:ro
+    networks:
+      - gateway-net
+
+  # --- KrakenD gateway ---
+
+  gateway:
+    image: devopsfaith/krakend:2
+    volumes:
+      - ./krakend.json:/etc/krakend/krakend.json:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      - users-service
+      - customer-service
+      - playback-service
+    networks:
+      - gateway-net
+
+networks:
+  gateway-net:
+    driver: bridge

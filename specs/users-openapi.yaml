@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Users Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001
+paths:
+  /users/{id}:
+    get:
+      operationId: getUser
+      summary: Get a user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+              example:
+                id: "usr_123"
+                email: "john@example.com"
+                name: "John Doe"
+                created_at: "2024-01-15T10:00:00Z"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              example:
+                error: "user not found"
+
+  /users/{id}/profile:
+    get:
+      operationId: getUserProfile
+      summary: Get user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Profile found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+              example:
+                user_id: "usr_123"
+                avatar_url: "https://example.com/avatar.jpg"
+                bio: "Tech enthusiast"
+                preferences:
+                  language: "en"
+                  notifications: true
+        "404":
+          description: Profile not found
+          content:
+            application/json:
+              example:
+                error: "profile not found"
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    UserProfile:
+      type: object
+      properties:
+        user_id:
+          type: string
+        avatar_url:
+          type: string
+        bio:
+          type: string
+        preferences:
+          type: object
+          properties:
+            language:
+              type: string
+            notifications:
+              type: boolean

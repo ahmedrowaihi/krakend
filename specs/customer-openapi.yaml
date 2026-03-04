@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: Customer Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:3002
+paths:
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      summary: Get customer by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+              example:
+                id: "cust_456"
+                user_id: "usr_123"
+                plan: "premium"
+                status: "active"
+        "404":
+          description: Customer not found
+          content:
+            application/json:
+              example:
+                error: "customer not found"
+
+  /customers/{id}/subscription:
+    get:
+      operationId: getCustomerSubscription
+      summary: Get customer subscription details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Subscription found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+              example:
+                id: "sub_789"
+                customer_id: "cust_456"
+                plan: "premium"
+                status: "active"
+                expires_at: "2025-01-15T10:00:00Z"
+        "404":
+          description: Subscription not found
+          content:
+            application/json:
+              example:
+                error: "subscription not found"
+
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+        user_id:
+          type: string
+        plan:
+          type: string
+          enum: [free, basic, premium]
+        status:
+          type: string
+          enum: [active, suspended, cancelled]
+
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: string
+        customer_id:
+          type: string
+        plan:
+          type: string
+        status:
+          type: string
+        expires_at:
+          type: string
+          format: date-time

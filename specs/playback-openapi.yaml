@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: Playback Service (Internal)
+  description: Internal spec — consumed by KrakenD backends, not exposed to clients directly
+  version: 1.0.0
+servers:
+  - url: http://localhost:3003
+paths:
+  /playback/history:
+    get:
+      operationId: getPlaybackHistory
+      summary: Get user's playback history
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: History returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaybackHistory"
+              example:
+                total: 2
+                items:
+                  - content_id: "vid_001"
+                    title: "Intro to KrakenD"
+                    watched_at: "2024-01-14T18:30:00Z"
+                    progress_pct: 85
+                  - content_id: "vid_002"
+                    title: "API Gateway Patterns"
+                    watched_at: "2024-01-13T12:00:00Z"
+                    progress_pct: 100
+
+  /playback/recommendations:
+    get:
+      operationId: getPlaybackRecommendations
+      summary: Get content recommendations for a user
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Recommendations returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recommendations"
+              example:
+                items:
+                  - content_id: "vid_003"
+                    title: "GraphQL vs REST"
+                    reason: "Based on your history"
+                    score: 0.95
+                  - content_id: "vid_004"
+                    title: "Microservices 101"
+                    reason: "Popular in your region"
+                    score: 0.87
+
+components:
+  schemas:
+    PlaybackHistory:
+      type: object
+      properties:
+        total:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              content_id:
+                type: string
+              title:
+                type: string
+              watched_at:
+                type: string
+                format: date-time
+              progress_pct:
+                type: integer
+
+    Recommendations:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              content_id:
+                type: string
+              title:
+                type: string
+              reason:
+                type: string
+              score:
+                type: number
