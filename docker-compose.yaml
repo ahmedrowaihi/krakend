@@ -3,32 +3,32 @@ services:
 
   users-service:
     image: stoplight/prism:4
-    command: mock -h 0.0.0.0 /specs/users-openapi.yaml
+    command: mock -h 0.0.0.0 /specs/openapi.yaml
     volumes:
-      - ./specs/users-openapi.yaml:/specs/users-openapi.yaml:ro
+      - ./services/users/openapi.yaml:/specs/openapi.yaml:ro
     networks:
       - gateway-net
 
   customer-service:
     image: stoplight/prism:4
-    command: mock -h 0.0.0.0 /specs/customer-openapi.yaml
+    command: mock -h 0.0.0.0 /specs/openapi.yaml
     volumes:
-      - ./specs/customer-openapi.yaml:/specs/customer-openapi.yaml:ro
+      - ./services/customer/openapi.yaml:/specs/openapi.yaml:ro
     networks:
       - gateway-net
 
   playback-service:
     image: stoplight/prism:4
-    command: mock -h 0.0.0.0 /specs/playback-openapi.yaml
+    command: mock -h 0.0.0.0 /specs/openapi.yaml
     volumes:
-      - ./specs/playback-openapi.yaml:/specs/playback-openapi.yaml:ro
+      - ./services/playback/openapi.yaml:/specs/openapi.yaml:ro
     networks:
       - gateway-net
 
   # --- Auth server (issues RS256 JWTs + serves JWKS) ---
 
   auth-server:
-    build: ./auth
+    build: ./services/auth
     ports:
       - "3001:3000"
     networks:
@@ -39,7 +39,7 @@ services:
   gateway:
     image: krakend:2
     volumes:
-      - ./config:/etc/krakend:ro
+      - ./gateway:/etc/krakend:ro
     environment:
       - FC_ENABLE=1
       - FC_TEMPLATES=/etc/krakend/templates

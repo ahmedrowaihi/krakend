@@ -4,7 +4,7 @@
   },
   "json.schemas": [
     {
-      "fileMatch": ["config/krakend.tmpl"],
+      "fileMatch": ["gateway/krakend.tmpl"],
       "url": "https://www.krakend.io/schema/v3.json"
     }
   ]
