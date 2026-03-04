@@ -1,0 +1,24 @@
+{{define "customer"}}
+{
+  "endpoint": "/customers/{id}",
+  "method": "GET",
+  "output_encoding": "no-op",
+  "backend": [{
+    "url_pattern": "/customers/{id}",
+    "encoding": "no-op",
+    "method": "GET",
+    "host": ["{{ env "CUSTOMER_HOST" }}"]
+  }]
+},
+{
+  "endpoint": "/customers/{id}/subscription",
+  "method": "GET",
+  "output_encoding": "no-op",
+  "backend": [{
+    "url_pattern": "/customers/{id}/subscription",
+    "encoding": "no-op",
+    "method": "GET",
+    "host": ["{{ env "CUSTOMER_HOST" }}"]
+  }]
+}
+{{end}}

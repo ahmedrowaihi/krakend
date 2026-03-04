@@ -1,0 +1,11 @@
+{
+  "files.associations": {
+    "*.tmpl": "json"
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["config/krakend.tmpl"],
+      "url": "https://www.krakend.io/schema/v3.json"
+    }
+  ]
+}

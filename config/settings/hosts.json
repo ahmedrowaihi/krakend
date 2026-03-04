@@ -1,0 +1,6 @@
+{
+  "_comment": "Reference only — actual values are injected via env vars in docker-compose / CI",
+  "USERS_HOST":    "http://users-service:4010",
+  "CUSTOMER_HOST": "http://customer-service:4010",
+  "PLAYBACK_HOST": "http://playback-service:4010"
+}

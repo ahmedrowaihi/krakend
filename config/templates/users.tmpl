@@ -1,0 +1,38 @@
+{{define "users"}}
+{
+  "endpoint": "/users/{id}",
+  "method": "GET",
+  "output_encoding": "no-op",
+  "extra_config": {
+    "qos/ratelimit/router": {
+      "max_rate": 5,
+      "every": "10s",
+      "strategy": "ip"
+    }
+  },
+  "backend": [{
+    "url_pattern": "/users/{id}",
+    "encoding": "no-op",
+    "method": "GET",
+    "host": ["{{ env "USERS_HOST" }}"]
+  }]
+},
+{
+  "endpoint": "/users/{id}/profile",
+  "method": "GET",
+  "output_encoding": "no-op",
+  "extra_config": {
+    "qos/ratelimit/router": {
+      "max_rate": 5,
+      "every": "10s",
+      "strategy": "ip"
+    }
+  },
+  "backend": [{
+    "url_pattern": "/users/{id}/profile",
+    "encoding": "no-op",
+    "method": "GET",
+    "host": ["{{ env "USERS_HOST" }}"]
+  }]
+}
+{{end}}

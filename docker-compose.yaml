@@ -25,18 +25,36 @@ services:
     networks:
       - gateway-net
 
+  # --- Auth server (issues RS256 JWTs + serves JWKS) ---
+
+  auth-server:
+    build: ./auth
+    ports:
+      - "3001:3000"
+    networks:
+      - gateway-net
+
   # --- KrakenD gateway ---
 
   gateway:
     image: krakend:2
     volumes:
-      - ./krakend.json:/etc/krakend/krakend.json:ro
+      - ./config:/etc/krakend:ro
+    environment:
+      - FC_ENABLE=1
+      - FC_TEMPLATES=/etc/krakend/templates
+      - USERS_HOST=http://users-service:4010
+      - CUSTOMER_HOST=http://customer-service:4010
+      - PLAYBACK_HOST=http://playback-service:4010
+      - AUTH_HOST=http://auth-server:3000
+    command: run -c /etc/krakend/krakend.tmpl
     ports:
       - "8080:8080"
     depends_on:
       - users-service
       - customer-service
       - playback-service
+      - auth-server
     networks:
       - gateway-net
 

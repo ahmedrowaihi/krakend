@@ -1,0 +1,43 @@
+{{define "playback-bff"}}
+{
+  "endpoint": "/my-playback",
+  "method": "GET",
+  "input_query_strings": ["user_id"],
+  "backend": [
+    {
+      "url_pattern": "/playback/history",
+      "host": ["{{ env "PLAYBACK_HOST" }}"],
+      "group": "history",
+      "allow": ["items", "total"]
+    },
+    {
+      "url_pattern": "/playback/recommendations",
+      "host": ["{{ env "PLAYBACK_HOST" }}"],
+      "group": "recommendations",
+      "allow": ["items"]
+    }
+  ],
+  "extra_config": {
+    "qos/ratelimit/router": {
+      "max_rate": 3,
+      "every": "10s",
+      "strategy": "header",
+      "key": "Authorization"
+    },
+    "auth/validator": {
+      "alg": "RS256",
+      "jwk_url": "{{ env "AUTH_HOST" }}/.well-known/jwks.json",
+      "cache": true,
+      "disable_jwk_security": true
+    },
+    "proxy": {
+      "flatmap_filter": [
+        { "type": "move", "args": ["history.items.*.content_id", "history.items.*.id"] },
+        { "type": "move", "args": ["recommendations.items.*.content_id", "recommendations.items.*.id"] },
+        { "type": "move", "args": ["history.items.*.watched_at", "history.items.*.last_seen"] },
+        { "type": "del",  "args": ["history.items.*.progress_pct", "recommendations.items.*.score", "recommendations.items.*.reason"] }
+      ]
+    }
+  }
+}
+{{end}}
