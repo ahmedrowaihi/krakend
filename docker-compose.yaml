@@ -28,7 +28,7 @@ services:
   # --- KrakenD gateway ---
 
   gateway:
-    image: devopsfaith/krakend:2
+    image: krakend:2
     volumes:
       - ./krakend.json:/etc/krakend/krakend.json:ro
     ports:

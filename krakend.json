@@ -62,7 +62,7 @@
     },
 
     {
-      "$comment": "--- Playback BFF: aggregates history + recommendations into one response ---",
+      "$comment": "--- Playback BFF: aggregates history + recommendations, strips internal fields, renames to public contract ---",
       "endpoint": "/my-playback",
       "method": "GET",
       "input_query_strings": ["user_id"],
@@ -79,7 +79,17 @@
           "group": "recommendations",
           "allow": ["items"]
         }
-      ]
+      ],
+      "extra_config": {
+        "proxy": {
+          "flatmap_filter": [
+            { "type": "move", "args": ["history.items.*.content_id", "history.items.*.id"] },
+            { "type": "move", "args": ["recommendations.items.*.content_id", "recommendations.items.*.id"] },
+            { "type": "move", "args": ["history.items.*.watched_at", "history.items.*.last_seen"] },
+            { "type": "del",  "args": ["history.items.*.progress_pct", "recommendations.items.*.score", "recommendations.items.*.reason"] }
+          ]
+        }
+      }
     }
   ]
 }
